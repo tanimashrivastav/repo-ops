@@ -10,6 +10,11 @@
 # Or set an absolute path to a specific repo.
 target: "."
 
+# Where to clone repos when the user passes a git URL instead of a local path.
+# repo-ops will clone into <clone_root>/<repo-name>. If this is unset, repo-ops
+# will ask the user on first use and offer to save the answer here.
+clone_root: "~/Projects/repo-ops-targets/"
+
 # -----------------------------------------------------------------------------
 # Default recurring jobs (enabled by default)
 # -----------------------------------------------------------------------------

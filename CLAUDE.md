@@ -18,12 +18,27 @@ Current jobs: see `jobs/` directory. Defaults are enabled in `config.yml`.
 
 Every mode operates on a `TARGET_REPO` directory, resolved in this order:
 
-1. If the user passes a path argument (e.g. `/audit ~/code/my-project`), use that.
-2. Otherwise, default to the current working directory.
+1. If the user passes a **git URL** (e.g. `/audit https://github.com/owner/repo`), clone it locally and use the clone as the target. See "Cloning remote targets" below.
+2. If the user passes a **local path** (e.g. `/audit ~/code/my-project`), use that.
+3. Otherwise, default to the current working directory.
 
 Before running any mode, confirm `TARGET_REPO` exists and contains a `.git/` directory. If not, stop and ask the user.
 
 **Never** treat the repo-ops directory itself as a target. If `TARGET_REPO` resolves to the repo-ops repo, stop and ask the user to specify a real target.
+
+## Cloning remote targets
+
+When the user passes a git URL, clone it into `<clone_root>/<repo-name>`:
+
+1. Read `clone_root` from `config.yml`.
+2. **If `clone_root` is not set, ask the user** where they want target repos cloned. Offer a sensible default (`~/Projects/repo-ops-targets/`) and save the answer back to `config.yml` so the question isn't asked again.
+3. Create `clone_root` if it doesn't exist (`mkdir -p`).
+4. Compute the target path as `<clone_root>/<repo-name>` (repo name is the last path segment of the URL, minus `.git`).
+5. If the target path already exists:
+   - If it's a clone of the same URL (check `git remote get-url origin`), run `git fetch --all --prune` to update and reuse it.
+   - If it's anything else, **stop and ask the user** before proceeding — never overwrite existing content.
+6. Otherwise, clone the repo. Prefer `gh repo clone <owner/repo> <target-path>` when the URL is a GitHub URL and `gh` is available (this respects the user's `gh auth` for private repos). Fall back to `git clone <url> <target-path>`.
+7. Use the resulting directory as `TARGET_REPO`.
 
 ## Invocation
 
