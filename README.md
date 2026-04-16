@@ -37,8 +37,9 @@ Modes are on-demand operations you invoke directly.
 |---|---|
 | `/audit` | Two-phase health check: understand the repo's purpose, then score it across 10 dimensions (clarity, README, structure, .gitignore, commits, secrets, tests, large files, branches, dependencies). Outputs a letter grade A–F. |
 | `/structure` | Detect project type, compare layout to idiomatic conventions, propose missing files (.gitignore, LICENSE, folders), fix misplaced files. |
-
-*Coming soon: `/cleanup`, `/commit`, `/readme`*
+| `/cleanup` | Find and remove build artifacts, large tracked files, dead code, stale branches, duplicates. Categorizes by severity. |
+| `/commit` | Analyze uncommitted changes, group into logical commit units, draft meaningful messages following the repo's commit convention. |
+| `/readme` | Read the codebase and generate (or rewrite) a README that accurately reflects what the code does. Verifies every command it writes. |
 
 ## Default jobs
 

@@ -78,6 +78,21 @@ jobs:
 #     schedule: "monthly"
 
 # -----------------------------------------------------------------------------
+# Per-repo permission settings
+# -----------------------------------------------------------------------------
+# On first mutating run against a new repo, repo-ops asks the user how to
+# handle changes. Their choice is saved here. Options:
+#   "ask-every-time"  — propose-then-apply on every operation (default)
+#   "auto-allow"      — non-destructive changes applied without prompting;
+#                        destructive operations (branch delete, force-push,
+#                        history rewrite) ALWAYS prompt regardless.
+#
+# repo_permissions:
+#   "~/code/my-project": "auto-allow"
+#   "~/code/production-app": "ask-every-time"
+repo_permissions: {}
+
+# -----------------------------------------------------------------------------
 # Reports
 # -----------------------------------------------------------------------------
 reports:

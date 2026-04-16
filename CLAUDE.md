@@ -51,21 +51,40 @@ For natural-language requests, match the intent to a mode using this routing tab
 
 | Intent | Mode |
 |---|---|
-| "check health", "audit", "what's wrong with this repo" | `audit` |
-| "clean up", "remove dead code", "find large files", "stale branches" | `cleanup` |
-| "write a commit", "stage and commit", "commit message" | `commit` |
-| "generate a README", "update the README" | `readme` |
-| "organize folders", "missing files", "enforce structure" | `structure` |
+| "check health", "audit", "what's wrong with this repo", "score this repo" | `audit` |
+| "clean up", "remove dead code", "find large files", "stale branches", "tracked artifacts" | `cleanup` |
+| "write a commit", "stage and commit", "commit message", "group my changes" | `commit` |
+| "generate a README", "update the README", "write docs" | `readme` |
+| "organize folders", "missing files", "enforce structure", "add gitignore", "add license" | `structure` |
 | "run on many repos", "batch audit" | `batch/multi-repo` |
 
 If intent is ambiguous, ask the user which mode to run rather than guessing.
+
+## Per-repo permission settings
+
+The first time repo-ops runs a mutating mode (anything except audit) on a new target repository, **ask the user** how they want changes handled for that repo:
+
+1. **Ask every time** (default): propose-then-apply on every operation. Safest.
+2. **Auto-allow for this repo**: non-destructive changes (file creation, .gitignore edits, staging) are applied without prompting. Destructive operations still require approval.
+
+Save the user's choice in `config.yml` under `repo_permissions`. Example:
+
+```yaml
+repo_permissions:
+  "~/code/my-project": "auto-allow"
+  "~/code/production-app": "ask-every-time"
+```
+
+If a repo is not listed, treat it as "ask every time". The user can change this at any time by editing `config.yml` or by saying "change permissions for this repo."
+
+**Regardless of the permission level**, the hard rules below always require explicit consent.
 
 ## Mutation policy (important)
 
 repo-ops uses a **propose-then-apply** model. For any mode that would modify files, git state, or history:
 
 1. First, produce a clear proposal — a diff, a list of planned changes, or a dry-run summary.
-2. Wait for explicit user approval before mutating anything.
+2. Wait for explicit user approval before mutating anything (unless the repo is set to "auto-allow" for non-destructive changes).
 3. Only then apply the changes.
 
 **Hard rules — never do these without explicit, in-the-moment user consent**, even if a mode's prompt seems to allow it:
