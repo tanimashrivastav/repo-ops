@@ -4,9 +4,15 @@ An agentic workflow built on Claude Code that helps developers keep their reposi
 
 ## What repo-ops does
 
-repo-ops provides a set of **modes** — discrete operations that inspect or improve a target repository. Each mode lives in `modes/<name>.md` as a self-contained prompt that you load and execute on demand.
+repo-ops provides two kinds of operations:
+
+- **Modes** (`modes/<name>.md`) — discrete, on-demand operations the user invokes directly (e.g. `/audit`, `/cleanup`).
+- **Jobs** (`jobs/<name>.md`) — recurring or event-triggered operations that run on a schedule or git hook, configured in `config.yml`.
+
+Each mode and job is a self-contained prompt you load and execute on demand. Jobs typically invoke one or more modes as part of their work.
 
 Current modes: see `modes/` directory. Start with `audit` for any new target repo.
+Current jobs: see `jobs/` directory. Defaults are enabled in `config.yml`.
 
 ## Target repo resolution
 

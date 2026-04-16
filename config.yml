@@ -1,0 +1,90 @@
+# repo-ops configuration
+#
+# This file configures default behavior for repo-ops. Copy or edit to customize.
+# A project-specific override can be placed at `.repo-ops.yml` in the target repo.
+
+# -----------------------------------------------------------------------------
+# Target repo resolution
+# -----------------------------------------------------------------------------
+# "." = current working directory (recommended default)
+# Or set an absolute path to a specific repo.
+target: "."
+
+# -----------------------------------------------------------------------------
+# Default recurring jobs (enabled by default)
+# -----------------------------------------------------------------------------
+jobs:
+
+  # Weekly health audit — runs modes/audit.md and diffs vs last week
+  weekly-audit:
+    enabled: true
+    schedule: "weekly"        # Mondays at 09:00 local
+
+  # Daily end-of-day commit nudge — proposes commits for uncommitted work
+  daily-commit-nudge:
+    enabled: true
+    schedule: "daily"         # Daily at 18:00 local
+
+  # Pre-push secret scan — git hook, blocks pushes containing likely secrets
+  pre-push-secrets:
+    enabled: true
+    trigger: "pre-push"       # Installed as a git hook, not cron
+
+  # Monthly stale branch sweep — proposes cleanup of inactive branches
+  monthly-stale-branches:
+    enabled: true
+    schedule: "monthly"       # First of each month at 09:00 local
+    stale_days: 90
+    protected_branches:
+      - main
+      - master
+      - develop
+      - "release/*"
+
+# -----------------------------------------------------------------------------
+# Optional jobs (opt-in — uncomment to enable)
+# -----------------------------------------------------------------------------
+# opt_in_jobs:
+#
+#   readme-drift:
+#     enabled: true
+#     schedule: "weekly"
+#
+#   todo-aging:
+#     enabled: true
+#     schedule: "weekly"
+#     warn_after_days: 30
+#
+#   dependency-freshness:
+#     enabled: true
+#     schedule: "weekly"
+#
+#   dead-code-hunt:
+#     enabled: true
+#     schedule: "monthly"
+#
+#   large-file-scan:
+#     enabled: true
+#     schedule: "monthly"
+#     threshold_mb: 1
+#
+#   secret-history-scan:
+#     enabled: true
+#     schedule: "monthly"
+
+# -----------------------------------------------------------------------------
+# Reports
+# -----------------------------------------------------------------------------
+reports:
+  directory: "reports/"       # Relative to repo-ops root
+  retention_days: 180         # How long to keep old reports before archiving
+
+# -----------------------------------------------------------------------------
+# Safety
+# -----------------------------------------------------------------------------
+# These reinforce the propose-then-apply policy in CLAUDE.md.
+safety:
+  require_approval_for_mutations: true
+  never_force_push: true
+  never_rewrite_shared_history: true
+  never_delete_remote_branches: true
